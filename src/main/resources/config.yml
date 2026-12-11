@@ -1,0 +1,93 @@
+# ===== Vanilika Events =====
+enabled: true
+world: world            # в каком мире проходят события (метеорит, боссы)
+min-players: 1          # сколько игроков должно быть онлайн для автозапуска
+interval-minutes:       # случайная пауза между событиями
+  min: 60
+  max: 120
+warn-minutes: 2         # за сколько минут предупреждать
+timezone: "Europe/Moscow"
+
+# Где появляются метеорит и боссы: кольцо вокруг точки спавна мира.
+# Держите min-radius больше радиуса защиты спавна (у вас 250).
+location:
+  min-radius: 350
+  max-radius: 1500
+
+# Шансы типов событий (0 - выключить)
+weights:
+  gold-rush: 30
+  meteor: 40
+  boss: 30
+
+# Золотая лихорадка: через VanilikaJobs (/jobs boost). Если Jobs нет, событие не запускается.
+gold-rush:
+  minutes: 15
+  multiplier: 2.0
+  pass-points: 30
+
+# Метеорит: падает через несколько секунд, оставляет бочки с добычей и стражей.
+meteor:
+  countdown-seconds: 90
+  lifetime-minutes: 10
+  barrels: 3            # до 5
+  rolls: 6              # предметов в каждой бочке
+  guards: 4             # стражи метеорита
+  money-min: 3000       # деньги тому, кто первым откроет бочку
+  money-max: 12000
+  pass-points: 40
+  # материал, количество (от-до), вес
+  loot:
+    - "DIAMOND 2-6 30"
+    - "IRON_INGOT 8-24 60"
+    - "GOLD_INGOT 8-20 50"
+    - "EMERALD 4-12 35"
+    - "NETHERITE_SCRAP 1-3 12"
+    - "ANCIENT_DEBRIS 1-2 6"
+    - "EXPERIENCE_BOTTLE 8-24 40"
+    - "GOLDEN_APPLE 1-3 20"
+    - "ENCHANTED_GOLDEN_APPLE 1-1 2"
+    - "OBSIDIAN 4-12 40"
+    - "AMETHYST_SHARD 8-24 30"
+    - "ENDER_PEARL 2-6 25"
+    - "TOTEM_OF_UNDYING 1-1 3"
+
+# Босс: награда делится по нанесённому урону.
+boss:
+  lifetime-minutes: 15
+  ability-seconds: 8
+  min-share-percent: 5          # меньше такой доли урона - наград нет
+  shockwave-damage: 8
+  lightning-damage: 6
+  minions: 3
+  pass-points: 100
+  commands-top: ["crates give %player% enderchik 1"]     # лучшему по урону
+  commands-all: ["crates give %player% resursik 1"]      # всем участникам
+  types:
+    shadow:
+      name: "<gradient:#7c3aed:#1e1b4b><bold>Король Теней</bold></gradient>"
+      entity: WITHER_SKELETON
+      health: 1200
+      damage: 10
+      scale: 2.2
+      speed: 0.28
+      minion: SKELETON
+      money: 60000
+    titan:
+      name: "<gradient:#65a30d:#14532d><bold>Гнилой Титан</bold></gradient>"
+      entity: ZOMBIE
+      health: 1000
+      damage: 12
+      scale: 2.6
+      speed: 0.26
+      minion: ZOMBIE
+      money: 50000
+    executioner:
+      name: "<gradient:#ef4444:#7f1d1d><bold>Палач</bold></gradient>"
+      entity: VINDICATOR
+      health: 1100
+      damage: 15
+      scale: 2.0
+      speed: 0.30
+      minion: ZOMBIE
+      money: 55000

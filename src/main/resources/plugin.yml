@@ -1,0 +1,19 @@
+name: VanilikaEvents
+version: '1.0.0'
+main: ru.vanilika.events.VanilikaEvents
+api-version: '1.21'
+description: Мировые события Vanilika - золотая лихорадка, метеорит, боссы
+depend: [Vault]
+softdepend: [VanilikaJobs, VanilikaPass, VanilikaCrates]
+commands:
+  events:
+    description: Мировые события Vanilika
+    usage: /events [where|start|stop|reload]
+    aliases: [event, vevents, sobytie]
+permissions:
+  vanilikaevents.use:
+    description: Смотреть события и искать их
+    default: true
+  vanilikaevents.admin:
+    description: Запуск и остановка событий
+    default: op
